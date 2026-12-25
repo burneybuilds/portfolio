@@ -4,7 +4,26 @@
 
     <url>
         <loc>https://albertburney.dev/</loc>
+        <lastmod>2026-12-25</lastmod>
         <priority>1.0</priority>
+    </url>
+
+    <url>
+        <loc>https://albertburney.dev/projects/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://albertburney.dev/about/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://albertburney.dev/resume/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <priority>0.6</priority>
     </url>
 
 </urlset>

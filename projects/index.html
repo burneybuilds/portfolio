@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects — Albert</title>
+    <meta name="description"
+        content="Projects by Albert: Lab Share, Sankalp, PocketDex and Site Spider, with technologies, descriptions and source links.">
+    <meta name="author" content="Albert">
+    <meta name="theme-color" content="#f9f9f9">
+
+    <link rel="icon" type="image/png" href="../Public/Img/Profilepic.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inconsolata:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../Styles/main.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body data-page="projects" data-root="..">
+
+    <button class="palette-hint" id="palette-hint" type="button"
+        aria-label="Open command palette. Shortcut: Control or Command plus K." aria-haspopup="dialog"
+        aria-controls="command-palette" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"
+            focusable="false">
+            <path
+                d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192Zm-16-64a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,128Zm0-32a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,96ZM72,160a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16h8A8,8,0,0,1,72,160Zm96,0a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,160Zm40,0a8,8,0,0,1-8,8h-8a8,8,0,0,1,0-16h8A8,8,0,0,1,208,160Z">
+            </path>
+        </svg>
+        <span class="palette-hint__label">Navigate:</span>
+        <span class="palette-hint__keys" aria-hidden="true">
+            <kbd>CTRL / &#8984;</kbd>
+            <span>+</span>
+            <kbd>K</kbd>
+        </span>
+    </button>
+
+    <div class="shell">
+        <header class="terminal-bar">
+            <span><span class="terminal-bar__prompt" aria-hidden="true">&gt;</span> albert@portfolio: ~/work</span>
+            <span class="terminal-bar__clock">local: <time id="local-clock" data-clock>--:--:--</time></span>
+        </header>
+
+        <main class="page-main">
+
+            <section class="section-block" aria-labelledby="projects-heading">
+                <header class="page-head">
+                    <h1 class="command-heading" id="projects-heading">
+                        <span class="command-heading__sigil">$</span> ls ./work
+                    </h1>
+                    <p class="page-lead">A list of projects that I have built, with source links and demos where
+                        available.</p>
+                </header>
+
+                <div class="project-list" id="project-list"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="dock-wrap">
+        <nav class="dock" aria-label="Primary navigation">
+            <a class="dock__item" href="../" aria-label="Home">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"
+                    focusable="false">
+                    <path
+                        d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z">
+                    </path>
+                </svg>
+                <span class="dock__tooltip" aria-hidden="true">Home</span>
+            </a>
+            <a class="dock__item is-active" href="../projects/" aria-label="Projects" aria-current="page">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"
+                    focusable="false">
+                    <path
+                        d="M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z">
+                    </path>
+                </svg>
+                <span class="dock__tooltip" aria-hidden="true">Projects</span>
+            </a>
+            <a class="dock__item" href="../about/" aria-label="About">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"
+                    focusable="false">
+                    <path
+                        d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z">
+                    </path>
+                </svg>
+                <span class="dock__tooltip" aria-hidden="true">About</span>
+            </a>
+            <a class="dock__item" href="../resume/" aria-label="Resume">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"
+                    focusable="false">
+                    <path
+                        d="M210.78,39.25l-130.25-23A16,16,0,0,0,62,29.23l-29.75,169a16,16,0,0,0,13,18.53l130.25,23h0a16,16,0,0,0,18.54-13l29.75-169A16,16,0,0,0,210.78,39.25ZM178.26,224h0L48,201,77.75,32,208,55ZM89.34,58.42a8,8,0,0,1,9.27-6.48l83,14.65a8,8,0,0,1-1.39,15.88,8.36,8.36,0,0,1-1.4-.12l-83-14.66A8,8,0,0,1,89.34,58.42ZM83.8,89.94a8,8,0,0,1,9.27-6.49l83,14.66A8,8,0,0,1,174.67,114a7.55,7.55,0,0,1-1.41-.13l-83-14.65A8,8,0,0,1,83.8,89.94Zm-5.55,31.51A8,8,0,0,1,87.52,115L129,122.29a8,8,0,0,1-1.38,15.88,8.27,8.27,0,0,1-1.4-.12l-41.5-7.33A8,8,0,0,1,78.25,121.45Z">
+                    </path>
+                </svg>
+                <span class="dock__tooltip" aria-hidden="true">Resume</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="../Scripts/main.js"></script>
+</body>
+
+</html>
