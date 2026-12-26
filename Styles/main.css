@@ -1274,12 +1274,14 @@ body[data-page="projects"] .shell {
    -------------------------------------------------------------------------- */
 
 .js .reveal {
-    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(8px);
 }
 
 .js .reveal.is-revealed {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 0.6s var(--ease-out);
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -1494,7 +1496,9 @@ body[data-page="projects"] .shell {
     }
 
     .js .reveal {
-        clip-path: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 
     .status-dot,

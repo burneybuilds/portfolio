@@ -1,3 +1,5 @@
+document.documentElement.classList.add('js');
+
 const projects = [
     {
         title: 'Lab Share',
@@ -106,6 +108,11 @@ const createIcon = (markup) => {
     return template.content.firstElementChild;
 };
 
+const setChildren = (container, child) => {
+    container.textContent = '';
+    if (child) container.appendChild(child);
+};
+
 const initClock = () => {
     const clocks = document.querySelectorAll('[data-clock]');
     if (!clocks.length) return;
@@ -152,13 +159,13 @@ const renderSelectedWork = () => {
         fragment.appendChild(link);
     });
 
-    container.replaceChildren(fragment);
+    setChildren(container, fragment);
 };
 
 const createPreview = (project) => {
     const preview = element('div', 'project-card__preview');
     const placeholder = () => {
-        preview.replaceChildren(element('span', 'project-card__preview-empty', 'SCREENSHOT_NOT_AVAILABLE'));
+        setChildren(preview, element('span', 'project-card__preview-empty', 'SCREENSHOT_NOT_AVAILABLE'));
     };
 
     if (!project.screenshot) {
@@ -243,7 +250,7 @@ const renderProjects = () => {
         fragment.appendChild(card);
     });
 
-    container.replaceChildren(fragment);
+    setChildren(container, fragment);
 };
 
 const renderSkills = () => {
@@ -278,7 +285,7 @@ const renderSkills = () => {
         fragment.appendChild(wrap);
     });
 
-    container.replaceChildren(fragment);
+    setChildren(container, fragment);
 };
 
 const initPalette = () => {
@@ -382,7 +389,7 @@ const initPalette = () => {
     };
 
     const renderList = () => {
-        list.replaceChildren();
+        setChildren(list);
 
         if (!visibleCommands.length) {
             const empty = element('li', 'palette__empty', 'No matching commands.');
@@ -419,7 +426,7 @@ const initPalette = () => {
             fragment.appendChild(item);
         });
 
-        list.replaceChildren(fragment);
+        setChildren(list, fragment);
         syncActive();
     };
 
@@ -528,8 +535,12 @@ const setupReveals = () => {
     const reveals = Array.from(document.querySelectorAll('.reveal'));
     if (!reveals.length) return;
 
-    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+    const revealAll = () => {
         reveals.forEach((item) => item.classList.add('is-revealed'));
+    };
+
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+        revealAll();
         return;
     }
 
@@ -551,16 +562,36 @@ const setupReveals = () => {
     }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
     reveals.forEach((item) => observer.observe(item));
+
+    const revealInView = () => {
+        reveals.forEach((item) => {
+            if (item.classList.contains('is-revealed')) return;
+            const rect = item.getBoundingClientRect();
+            if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+            item.classList.add('is-revealed');
+            observer.unobserve(item);
+        });
+    };
+
+    window.addEventListener('scroll', revealInView, { passive: true });
+    window.addEventListener('resize', revealInView);
+    window.setTimeout(revealInView, 800);
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    const steps = [renderSelectedWork, renderProjects, renderSkills, initClock, initPalette];
+    steps.forEach((step) => {
+        try {
+            step();
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
     try {
-        renderSelectedWork();
-        renderProjects();
-        renderSkills();
-        initClock();
-        initPalette();
-    } finally {
         setupReveals();
+    } catch (error) {
+        console.error(error);
+        document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-revealed'));
     }
 });
